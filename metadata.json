@@ -1,0 +1,6 @@
+{
+  "name": "Pers Sekolah — Lensa Muda",
+  "description": "Portal komunitas dan redaksi ekstrakurikuler jurnalistik pelajar bergaya Discord.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

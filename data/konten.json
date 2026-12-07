@@ -1,0 +1,106 @@
+{
+  "info": {
+    "nama": "Pers Sekolah - Lensa Muda",
+    "tagline": "Suara Kritis, Kreatif, dan Inspiratif Pelajar",
+    "deskripsi": "Ekstrakurikuler Jurnalistik adalah wadah bagi siswa yang memiliki minat di bidang kepenulisan berita, fotografi jurnalistik, videografi, desain majalah dinding (mading), dan penyiaran sekolah.",
+    "jadwal": "Setiap Rabu & Jumat, Pukul 15.30 - 17.00 WIB",
+    "tempat": "Ruang Redaksi / Perpustakaan Lt. 2"
+  },
+  "anggota": [
+    {
+      "id": 1,
+      "nama": "Alya Putri",
+      "jabatan": "Pemimpin Redaksi",
+      "divisi": "Kepenulisan & Berita",
+      "kelas": "XI IPA 1"
+    },
+    {
+      "id": 2,
+      "nama": "Raka Pratama",
+      "jabatan": "Redaktur Pelaksana",
+      "divisi": "Investigasi",
+      "kelas": "XI IPS 2"
+    },
+    {
+      "id": 1796358709396,
+      "nama": "Bima Sakti",
+      "jabatan": "Anggota Muda",
+      "divisi": "Videografi & Penyiaran",
+      "kelas": "X IPA 2"
+    }
+  ],
+  "galeri": [
+    {
+      "id": 1796367333098,
+      "judul": "Karya Anak Bangsa",
+      "kategori": "Berita Utama",
+      "tanggal": "3 Desember 2026",
+      "ringkasan": "Liputan khusus pameran inovasi teknologi pelajar yang menampilkan purwarupa ramah lingkungan dan sistem otomasi karya siswa.",
+      "gambar": "/src/assets/images/karya_anak_bangsa_1796445034213.jpg",
+      "penulis": "Alya Putri",
+      "reactions": {
+        "🔥": 14,
+        "📸": 9,
+        "👏": 21
+      }
+    },
+    {
+      "id": 1796352487023,
+      "judul": "Liputan Terbaru: Galeri Seni Banjarnegara",
+      "kategori": "Berita Utama",
+      "tanggal": "4 Desember 2026",
+      "ringkasan": "Dokumentasi pameran seni rupa pelajar dan diskusi kuratorial bersama komunitas seni daerah di ruang galeri utama.",
+      "gambar": "/src/assets/images/galeri_seni_banjarnegara_1796445034767.jpg",
+      "penulis": "Raka Pratama",
+      "reactions": {
+        "🎨": 18,
+        "❤️": 12,
+        "📰": 7
+      }
+    },
+    {
+      "id": 1,
+      "judul": "Liputan Khusus: Inovasi Energi Terbarukan Siswa",
+      "kategori": "Berita Utama",
+      "tanggal": "12 November 2026",
+      "ringkasan": "Tim robotik dan karya ilmiah remaja sekolah berhasil menciptakan panel surya mini dari bahan daur ulang untuk laboratorium sekolah.",
+      "gambar": "/src/assets/images/inovasi_energi_terbarukan_1796445035914.jpg",
+      "penulis": "Bima Sakti",
+      "reactions": {
+        "⚡": 24,
+        "👏": 16,
+        "🔖": 11
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": 1796354189257,
+      "nama": "Workshop Jurnalistik: Menyiapkan Videografi Profesional",
+      "tanggal": "21 Januari 2027",
+      "lokasi": "Perpustakaan Lt. 2",
+      "status": "Akan Datang",
+      "deskripsi": "Pelatihan videografer profesional untuk menghadirkan liputan berita visual yang kuat dan menarik minat pembaca.",
+      "reactions": {
+        "🎥": 15,
+        "✅": 11
+      }
+    },
+    {
+      "id": 1,
+      "nama": "Workshop Jurnalistik Dasar & Teknik Wawancara",
+      "tanggal": "19 Desember 2026",
+      "lokasi": "Aula Utama Sekolah",
+      "status": "Akan Datang",
+      "deskripsi": "Pelatihan menulis berita 5W+1H dan etika wawancara bersama jurnalis media lokal.",
+      "reactions": {
+        "✍️": 19,
+        "📅": 13
+      }
+    }
+  ],
+  "chatbotConfig": {
+    "gayaBahasa": "Ramah, informatif, ringkas, dan profesional ala pelajar jurnalistik.",
+    "infoTambahan": "Pendaftaran gelombang ini terbuka untuk seluruh siswa kelas X dan XI. Tidak perlu pengalaman sebelumnya karena akan dibimbing dari nol."
+  }
+}

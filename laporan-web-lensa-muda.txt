@@ -1,0 +1,164 @@
+================================================================================
+LAPORAN APLIKASI WEB: PERS SEKOLAH - LENSA MUDA
+(Portal Komunitas & Redaksi Ekstrakurikuler Jurnalistik Bergaya Discord)
+================================================================================
+Tanggal Laporan : 6 Desember 2026
+Nama Aplikasi   : Pers Sekolah - Lensa Muda
+Basis Sistem    : Full-Stack Web App (React + TypeScript + Express + Gemini AI)
+Acuan Desain    : Discord Design System ("Deco")
+
+--------------------------------------------------------------------------------
+1. RINGKASAN EKSEKUTIF
+--------------------------------------------------------------------------------
+Aplikasi web "Pers Sekolah - Lensa Muda" adalah portal komunitas dan manajemen
+redaksi ekstrakurikuler jurnalistik pelajar yang telah dimigrasi dan didesain
+ulang menggunakan bahasa visual Discord ("Deco"). Aplikasi ini menggabungkan
+halaman publik interaktif untuk siswa/calon anggota dengan panel admin redaksi
+terintegrasi dalam satu antarmuka berbasis server dan channel.
+
+--------------------------------------------------------------------------------
+2. ARSITEKTUR & TEKNOLOGI YANG DIGUNAKAN
+--------------------------------------------------------------------------------
+a. Frontend:
+   - React 19 + TypeScript + Vite
+   - Tailwind CSS v4 dengan palet warna Discord:
+     * Blurple (#5865F2) sebagai warna aksen utama & CTA
+     * Lapisan abu-abu gelap bertingkat: #1E1F22 (Server Rail),
+       #2B2D31 (Channel & Member Sidebar), #313338 (Main Viewport),
+       dan #383A40 (Chat Composer)
+     * Warna semantik: #23A55A (Online/Sukses), #F0B232 (Idle/Menunggu),
+       #F23F43 (Alert/Ditolak), #80848E (Offline/Selesai)
+   - Tipografi: Plus Jakarta Sans (padanan geometris gg sans) & JetBrains Mono
+     untuk angka tabular (tabular-nums)
+   - Ikonografi: lucide-react
+
+b. Backend & Integrasi:
+   - Express.js (server.ts) yang melayani API sekaligus Vite middleware (dev)
+     atau bundle statis dist/ (production) pada port 3000
+   - Penyimpanan data: File JSON lokal (data/konten.json & data/pendaftar.json)
+   - Asisten AI: @google/genai (model gemini-3.1-flash-lite) di sisi server
+     melalui endpoint POST /api/chat
+   - Pengiriman Email Keputusan: nodemailer (mendukung SMTP asli maupun mode
+     simulasi log terminal jika SMTP belum dikonfigurasi)
+
+--------------------------------------------------------------------------------
+3. STRUKTUR FITUR APLIKASI
+--------------------------------------------------------------------------------
+A. Navigasi & Sistem Notifikasi
+   - Bilah Server (72px) dengan ikon server 48x48px, efek hover squircle,
+     indikator pil putih aktif, dan pintasan cepat ke Galeri, Agenda Event,
+     Pendaftaran, Asisten AI, serta Panel Admin.
+   - Sistem Notifikasi Terbaca/Belum Terbaca: Jumlah notifikasi (badge merah)
+     hanya menampilkan item baru yang belum dibuka dan otomatis hilang setelah
+     channel terkait (#galeri-jurnal, #agenda-event, atau #pendaftar-masuk)
+     dibuka oleh pengguna (tersimpan di localStorage browser).
+
+B. Server Publik ("Lensa Muda")
+   1. #profil-redaksi
+      Menampilkan sambutan resmi redaksi, foto ruang redaksi, deskripsi
+      ekskul, jadwal rutin, lokasi markas, 4 bidang fokus divisi, dan
+      pratinjau berita serta event terdekat.
+   2. #galeri-jurnal
+      Menampilkan liputan dan karya tulis dalam format pesan Discord (avatar
+      40px, nama berwarna sesuai peran, stempel waktu, gambar 4:3, modal
+      pembaca artikel penuh, serta reaksi emoji interaktif yang tersimpan).
+   3. #agenda-event
+      Menampilkan daftar workshop dan kegiatan redaksi lengkap dengan status
+      (Akan Datang / Selesai), tanggal, lokasi, deskripsi, dan reaksi emoji.
+   4. #tim-redaksi
+      Menampilkan kartu pengurus dan anggota aktif dengan indikator status,
+      warna peran, divisi, dan kelas, serta terhubung dengan pencarian global.
+   5. #daftar-anggota
+      Formulir rekrutmen anggota baru (Nama, Kelas, Email, No. WA, Pilihan
+      Divisi, Alasan) yang tersimpan langsung ke backend.
+   6. #tanya-redaksi
+      Ruang percakapan Asisten Redaksi AI (Gemini) dengan tombol pertanyaan
+      cepat, riwayat percakapan multi-giliran, dan format jawaban Markdown.
+   7. Daftar Anggota Samping (Member List)
+      Panel kanan (240px pada layar lebar) yang mengelompokkan Bot, Pengurus
+      Redaksi, dan Anggota Redaksi secara rapi.
+
+C. Server Admin ("Admin Redaksi")
+   Dilindungi autentikasi PIN (default/env ADMIN_PIN) melalui header x-admin-pin:
+   1. #pendaftar-masuk: Ringkasan status (Menunggu/Diterima/Ditolak), tinjau
+      calon anggota, isi jabatan & catatan surat pernyataan, lalu Terima/Tolak
+      sekaligus mengirim email keputusan, atau hapus riwayat pendaftar.
+   2. #kelola-galeri: Tambah dan hapus artikel/karya jurnal.
+   3. #kelola-event: Tambah dan hapus agenda kegiatan.
+   4. #kelola-anggota: Tambah dan hapus data anggota redaksi secara manual.
+   5. #pengaturan-ai: Ubah jadwal rutin, lokasi markas, gaya bahasa chatbot,
+      dan instruksi pengetahuan tambahan untuk Asisten Redaksi AI.
+
+--------------------------------------------------------------------------------
+4. KELEBIHAN APLIKASI
+--------------------------------------------------------------------------------
+1. Identitas Visual Konsisten & Modern:
+   Seluruh komponen mengikuti token warna, spasi, radius, dan hierarki
+   permukaan Discord ("Deco") tanpa warna hitam pekat (#000), sehingga nyaman
+   dipandang dan terasa familiar bagi pelajar.
+2. Pengalaman Interaktif & Real-Time Feedback:
+   - Reaksi emoji pada galeri dan event tersinkronisasi ke server.
+   - Status notifikasi terbaca/belum terbaca menjaga bilah navigasi tetap
+     bersih setelah pengguna membuka channel.
+   - Dialog konfirmasi dan notifikasi ditangani langsung di dalam UI (tanpa
+     alert/confirm bawaan browser yang mengganggu di dalam iframe).
+3. Keamanan Kunci API Terjaga:
+   Pemanggilan Gemini API dan verifikasi PIN admin dijalankan sepenuhnya di
+   sisi server (server.ts), sehingga GEMINI_API_KEY tidak pernah terekspos ke
+   browser.
+4. Alur Rekrutmen End-to-End:
+   Pendaftaran siswa langsung masuk ke antrean admin, dan saat diterima oleh
+   pengurus, data siswa otomatis ditambahkan ke daftar #tim-redaksi sekaligus
+   menyiapkan surat pernyataan resmi via email.
+5. Resiliensi Gambar & Responsivitas:
+   Aset utama disimpan secara lokal dengan komponen ImageWithFallback agar
+   tidak terjadi gambar rusak (broken image), serta dilengkapi drawer navigasi
+   untuk layar ponsel/tablet.
+6. Integrasi AI Berbasis Konteks Redaksi:
+   Asisten AI pada #tanya-redaksi otomatis membaca data terbaru dari
+   konten.json (jadwal, divisi, galeri, event, anggota) dan konfigurasi admin
+   sehingga jawabannya relevan dengan kondisi ekskul terkini.
+
+--------------------------------------------------------------------------------
+5. KEKURANGAN & KETERBATASAN
+--------------------------------------------------------------------------------
+1. Penyimpanan Masih Berbasis File JSON Datar:
+   Data disimpan pada file data/konten.json dan data/pendaftar.json. Pada
+   skala besar atau permintaan bersamaan (concurrent writes), metode ini
+   berisiko mengalami race condition, serta data dapat tereset jika
+   dijalankan pada lingkungan kontainer ephemeral tanpa volume persisten.
+2. Autentikasi Admin Masih Menggunakan PIN Tunggal:
+   Sistem admin hanya memakai satu PIN bersama (x-admin-pin) tanpa manajemen
+   akun multi-pengurus (RBAC), sesi JWT/cookie terenkripsi, atau audit log
+   siapa pengurus yang menyetujui perubahan.
+3. Pengiriman Email Bergantung pada Konfigurasi SMTP Eksternal:
+   Jika variabel SMTP_HOST, SMTP_USER, dan SMTP_PASS belum diisi di .env,
+   surat penerimaan/penolakan hanya disimulasikan di log terminal server dan
+   belum terkirim ke kotak masuk email pendaftar secara nyata.
+4. Tidak Ada Fitur Edit Konten (Hanya Tambah & Hapus):
+   Pada panel admin (#kelola-galeri, #kelola-event, #kelola-anggota),
+   pengurus baru dapat menambah dan menghapus item; untuk mengubah satu
+   entri yang sudah terbit, item harus dihapus lalu dibuat ulang.
+5. Unggah Gambar Masih Berupa Input URL/Path Teks:
+   Admin belum dapat mengunggah file foto langsung dari perangkat (multipart
+   upload/cloud storage), sehingga harus memasukkan path atau URL gambar.
+6. Pencarian & Status Notifikasi Bersifat Lokal/Sederhana:
+   Pencarian masih mencocokkan kata kunci sederhana di sisi klien tanpa
+   indeks penuh, dan status notifikasi terbaca disimpan di localStorage
+   browser masing-masing perangkat (tidak tersinkronisasi lintas perangkat).
+7. Ketergantungan pada Kuota & Koneksi API Gemini:
+   Channel #tanya-redaksi memerlukan GEMINI_API_KEY yang aktif; apabila
+   kunci belum diatur atau kuota habis, asisten tidak dapat menjawab.
+
+--------------------------------------------------------------------------------
+6. REKOMENDASI PENGEMBANGAN SELANJUTNYA
+--------------------------------------------------------------------------------
+- Migrasi penyimpanan dari JSON ke database relasional (PostgreSQL/Cloud SQL)
+  atau Firestore agar aman terhadap penulisan bersamaan dan persisten.
+- Tambahkan fitur edit/sunting untuk artikel galeri, event, dan anggota, serta
+  dukungan unggah file gambar langsung dari perangkat admin.
+- Tingkatkan sistem login admin menjadi akun per pengurus dengan peran berbeda
+  (Pemimpin Redaksi, Sekretaris, Editor) dan token sesi yang aman.
+- Lengkapi konfigurasi SMTP produksi atau layanan email transaksional agar
+  surat keputusan resmi otomatis terkirim ke email pendaftar.
+================================================================================

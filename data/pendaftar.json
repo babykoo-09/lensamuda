@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1796358663090,
+    "nama": "Bima Sakti",
+    "kelas": "X IPA 2",
+    "email": "kynasihalya@gmail.com",
+    "no_wa": "08986858742",
+    "divisi": "Videografi & Penyiaran",
+    "alasan": "Ingin belajar produksi video dokumenter dan penyiaran berita sekolah.",
+    "status": "Diterima",
+    "waktuDaftar": "2026-12-04T04:31:03.090Z",
+    "jabatanDiberikan": "Anggota Muda",
+    "catatanAdmin": "",
+    "waktuDiproses": "2026-12-04T04:37:58.627Z",
+    "statusEmail": "SMTP belum diatur di .env — surat pernyataan dicatat & ditampilkan di terminal untuk kynasihalya@gmail.com."
+  }
+]
